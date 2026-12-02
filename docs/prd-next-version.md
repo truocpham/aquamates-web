@@ -6,7 +6,7 @@ Source: [PRD doc](https://claude.ai/artifact/4FSDLjTadeGQ41pzXL3GAF) · [Clickab
 
 ## Summary
 
-The next version of the T-MEN web app opens it to everyone, adds a swim tracklog and a community leaderboard, and makes Aqua Splash the primary colour. It ships as one release, on web only, in English and Vietnamese.
+The next version of the T-MEN web app opens it to everyone, adds a swim tracklog and a community leaderboard, and makes Aqua Splash the primary colour. It ships as one release, on web and iOS, in English and Vietnamese.
 
 The [clickable prototype](https://claude.ai/artifact/RrgkkH9i6MGF6H9wfUAcbA) is the reference for look, layout and flows. TP approved it on 2 December 2026; where this PRD and the prototype differ, this PRD wins.
 
@@ -24,7 +24,7 @@ The live app (aquamates-web.pages.dev) serves one club behind a club code. Peopl
 | Swim logs | None | Date, metres, optional Strava link; visible to all members |
 | Dashboard | Personal totals | "Me" plus a community leaderboard and feed |
 | Primary colour | Gold | Aqua Splash (Pantone 14-4812 TCX, #85CED1) |
-| Moderation | Admin removes members | Admin also deletes any session, log or comment |
+| Moderation | Admin removes members | Admin also deletes any session, log or comment, and can restore a removed user |
 | Fonts | Baloo 2 titles, Plus Jakarta Sans body | Nunito titles, Be Vietnam Pro body |
 | Profile | Name only | Avatar for every user (default drawn avatar, customisable or a photo) and a short status |
 | Motion | Little or none | Hover, press and selection animations; off when the device asks for reduced motion |
@@ -37,7 +37,7 @@ The roles stay the same, and there are no groups and no friends: everyone shares
 | --- | --- | --- |
 | Member | Anyone who signs in | RSVP, log swims, comment, cheer, see the dashboard, set their avatar and status; create a session and become its organizer |
 | Organizer | The member who created a session | Edit, cancel and set costs for that session; delete comments on it |
-| Admin | Set by an existing admin | Everything above, plus remove users and delete any session, log or comment |
+| Admin | Set by an existing admin | Everything above, plus remove and restore users and delete any session, log or comment |
 
 ## Behaviours
 
@@ -66,7 +66,7 @@ The roles stay the same, and there are no groups and no friends: everyone shares
 - **Me:** the current personal dashboard (events attended, participation over time, money spent), plus the member's own swim totals and streak.
 - **Community:** a leaderboard of metres swum, each member's weekly and monthly totals and streak, and a feed of recent logs, newest first. The leaderboard has three ranges: this week, this month and all time.
 
-**Moderation.** Because anyone can sign in, admins can remove a user and delete any session, log or comment. A removed user is signed out and cannot sign back in.
+**Moderation.** Because anyone can sign in, admins can remove a user and delete any session, log or comment. A removed user is signed out and cannot sign back in until an admin restores them. A restored user can sign in again.
 
 **Sign-in.** Facebook and the email magic link stay. Sign in with Apple on web stays a later ticket. Google is not added.
 
@@ -97,7 +97,7 @@ The roles stay the same, and there are no groups and no friends: everyone shares
 
 **Languages.** Every new string exists in English and Vietnamese.
 
-**Platform.** This is web only. The iOS app copies these features later in its own repo.
+**Platform.** Web and iOS ship together. The iOS app matches the prototype now: the same features, rules and look as web, with no club code. It is built in its own repo.
 
 ## Acceptance criteria
 
@@ -134,6 +134,7 @@ The roles stay the same, and there are no groups and no friends: everyone shares
 
 - AC-18: An admin removes a user, who is signed out and cannot sign back in.
 - AC-19: An admin deletes any session, log or comment.
+- AC-31: An admin restores a removed user, who can then sign in again.
 
 **Profile**
 
@@ -151,6 +152,7 @@ The roles stay the same, and there are no groups and no friends: everyone shares
 - AC-25: Lighthouse performance on the landing page stays at 90 or above.
 - AC-26: Titles render in Nunito and all other text in Be Vietnam Pro, with Vietnamese diacritics correct on every screen.
 - AC-27: Cards, buttons, chips and tabs animate on hover, press and selection as in the prototype, and every animation is off when the device asks for reduced motion.
+- AC-32: The iOS app ships in the same release with the same features, rules and look as the web app and the prototype, and has no club code screen.
 
 ## Success metrics
 
@@ -170,7 +172,6 @@ The release works if, by 31 March 2027, both targets hold. There is no analytics
 - Live chat, and comments on logs
 - A "maybe" RSVP, guests and attendance caps
 - Google sign-in; Sign in with Apple on web stays a later ticket
-- The iOS app, which copies these features later
 - New languages beyond English and Vietnamese
 
 ## Decisions
@@ -183,7 +184,7 @@ All were decided by TP on 2 December 2026.
 | Remove the club code; one open community with no groups or friends | Anyone who swims should be able to join without a code |
 | No new roles | Member, organizer and admin cover it |
 | Keep T-MEN; Aqua Splash replaces gold as primary, with dark text; gold stays for beer social | Keeps the brand while giving it a water colour; the colour is too light for white text |
-| Web only; iOS copies later | Ships faster from this repo |
+| Web and iOS together; the iOS app matches the prototype now | Members get the same app on every device, and nobody is left on the club code |
 | Swimming and beer social only; weekly recurrence for swimming | The club swims Mon, Wed, Fri at 5:15 AM |
 | RSVP stays going / not going | Simple enough for the group |
 | Place name, address and optional map link; comments but no live chat | People need to find the pool; chat is out of scope |
@@ -206,11 +207,12 @@ All were decided by TP on 2 December 2026.
 | Hover, press and selection animations | The app should feel alive and responsive |
 | Errors use their own red, not dark coral | Errors must not look like a cheer or a streak |
 | Facebook profile photo is the default avatar for Facebook sign-ins | Members recognise each other by face; email users still get a drawn avatar |
+| An admin can restore a removed user | A removal made by mistake can be undone |
 
 ## Open questions
 
-- [ ] Is a removed user banned for good, or may an admin restore them?
-- [ ] Does the iOS app keep the club code until it copies these features, and do iOS-only members see the new sessions?
+- [x] Decided 2 December 2026: an admin can restore a removed user (AC-31).
+- [x] Decided 2 December 2026: the iOS app matches the prototype now, in the same release, with no club code (AC-32).
 - [x] Decided 2 December 2026: errors get their own red (red-700 #B42318 light, red-300 #FF8A80 dark).
 - [x] Decided 2 December 2026: the dark theme stays neutral charcoal (neutral-950 #252829); deep aqua was tried and reverted.
 - [x] Decided 2 December 2026: a Facebook user's profile photo becomes their avatar automatically; email users get the drawn avatar.
