@@ -25,7 +25,7 @@ Each frame is named `<Screen> / <width>` in the file. The dark reference frame i
 
 ## Tokens
 
-T-MEN palette from `docs/specs/t-men-brand.md`: warm cream light theme, deep teal-navy dark theme, gold actions. Font: Plus Jakarta Sans 400, 600, 700. Tagline: "Swim together, beer forever". Primary buttons and selected chips are gold with dark text in both themes; lime is removed. Values below are the tuned ones in `src/shared/ui/theme.ts` (checked at WCAG AA by the contrast test).
+T-MEN palette: warm cream light theme, deep teal-navy dark theme, gold actions. Font: Plus Jakarta Sans 400, 600, 700. Tagline: "Swim together, beer forever". Primary buttons and selected chips are gold with dark text in both themes; lime is removed. Values below are the tuned ones in `src/shared/ui/theme.ts` (checked at WCAG AA by the contrast test).
 
 ### Colours
 
